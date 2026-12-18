@@ -1,0 +1,24 @@
+{
+  "version": "0.91.2",
+  "modified": "2026-12-17",
+  "inputs": {
+    "LICENSE.txt": "483f7b71e0d3a9343b14bb99cf8b039175e30f5d6acb4f48157befcfb32da2a2",
+    "COPYING.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "NOTICE.txt": "5ba6838fccd5399d304698bcc06d152c74b13cf992512c144971a1f4ec8d7d13",
+    "Data/Recipes.lua": "dc3c0e3ff624e501c5205f41de84360cc86f7c11469ce088ace36f339ee9be06",
+    "Data/QuestClassic.lua": "94f9819cf23993c3fd7ed118ad5804b3120cfd8d7b00284f881362faadb78292",
+    "Data/QuestForever.lua": "7ae2e4d7a418be22b126690e545b1e5e015fccbc98c3f057fc2e5732578f3fbb",
+    "Data/QuestQuestie.lua": "0eb623e7416d8498d78d8f7472188ef204da68cdf631d8ca0f0b89b2a4da0799"
+  },
+  "snapshotSHA256": "2a117930b3ccf1e73fefa17922191a5ac4c5c8566df5c002a6e0689ca469dda6",
+  "metrics": {
+    "recipes": 2493,
+    "quests": 3001,
+    "items": 3442,
+    "recipeUses": 8380,
+    "questUses": 4048,
+    "missingNames": 707,
+    "knownQuestCounts": 2214
+  },
+  "foreverWithoutStructuredRecord": 626
+}

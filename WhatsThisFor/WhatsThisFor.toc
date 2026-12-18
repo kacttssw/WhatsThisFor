@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: WhatsThisFor (WTF)
+## Notes: Find recipes and quests that use an item.
+## Author: Kacttus Software
+## X-Website: https://github.com/kacttssw/WhatsThisFor
+## Version: 0.8.1
+## X-License: GPL-3.0-only (ForeverDB.net attribution applies, see LICENSE.txt)
+## SavedVariables: WhatsThisForSettings
+## SavedVariablesPerCharacter: WhatsThisForCharacterSettings
+## X-Credits: Data from ForeverDB.net (https://foreverdb.net)
+
+Data\Snapshot.lua
+Data\ForeverDBProvider.lua
+Data\ItemIndex.lua
+Core.lua
+Tooltips.lua

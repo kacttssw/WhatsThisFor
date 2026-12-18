@@ -1,0 +1,23 @@
+WhatsThisFor (WTF)
+Copyright (C) 2026 WhatsThisFor contributors
+
+WhatsThisFor, including its build scripts and tests, is free software. You
+may redistribute and/or modify it under the GNU General Public License,
+version 3 only, published by the Free Software Foundation. See COPYING.txt
+for the full terms. Provided WITHOUT ANY WARRANTY, including implied
+warranties of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Data from ForeverDB.net (https://foreverdb.net)
+Copyright (C) 2026 ForeverDB.net. The additional attribution requirement
+under GPLv3 section 7(b) applies to ForeverDB.net's material. Preserve its
+original notices and the credit above with the link. See ForeverDB-LICENSE.txt
+(the upstream LICENSE.txt), NOTICE.txt and the header in Data/Snapshot.lua.
+The references to LICENSE.txt in the original notices refer to the upstream
+license. The original notices describe the full upstream addon.
+
+Data/Snapshot.lua contains a modified subset of the ForeverDB.net addon.
+Classic quest data comes from CMaNGOS classic-db (GPLv3).
+Community quest data comes from QuestieDB (GPLv3).
+These contributions remain credited to their respective contributors.
+World of Warcraft and its game content belong to Blizzard Entertainment.
+This independent project is not endorsed by Blizzard or ForeverDB.net.

@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="WHATSTHISFOR_LOOKUP" header="WHATSTHISFOR" category="ADDONS">
+    WhatsThisFor_LookupHoveredItem()
+  </Binding>
+</Bindings>
