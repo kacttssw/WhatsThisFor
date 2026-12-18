@@ -46,4 +46,5 @@ The build trades extra load memory for smaller retained memory after the first t
 
 - Compare frame time and addon memory with WTF enabled and disabled, before and after the first bag hover, using the same location and character.
 - Check a normal bag item, an item link, an uncached item and a comparison tooltip. Repeat with ForeverDB and Questie active. Look for duplicate lines or disappearing tooltips.
+- Hover over item buttons on the main and additional action bars. Check that the use count remains visible and that the lookup hint is absent. Test Left Alt and a custom binding on the bars and in the bags.
 - Check /wtf 14341 across all pages. Verify /wtf linen, Back, Credits and the bound shortcut. Repeat while in combat and check for blocked actions or Lua errors.

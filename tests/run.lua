@@ -33,8 +33,8 @@ local methods = {}
 for name in ("SetFrameStrata SetMovable EnableMouse RegisterForDrag SetClampedToScreen SetAutoFocus HookScript EnableMouseWheel SetWidth SetJustifyH SetJustifyV SetWordWrap ClearAllPoints SetTextColor UpdateScrollChildRect ClearFocus"):gmatch("%S+") do
     methods[name] = function() end
 end
-function CreateFrame(kind,_,parent)
-    local f = setmetatable({scripts={},children={},parent=parent}, {__index=methods})
+function CreateFrame(kind,name,parent)
+    local f = setmetatable({scripts={},children={},name=name,parent=parent}, {__index=methods})
     if kind=="ScrollFrame" then scroll=f elseif kind=="EditBox" then input=f end
     if kind=="Button" then
         if not credits then credits=f elseif not back then back=f end
@@ -86,7 +86,11 @@ function methods:RegisterEvent(name)
     if name=="GET_ITEM_INFO_RECEIVED" then itemEvents=self end
 end
 function methods:SetAllPoints(row) row.hit=self end
+function methods:GetName() return self.name end
+function methods:GetParent() return self.parent end
+function methods:GetAttribute(key) return self.attributes and self.attributes[key] end
 function methods:IsOwned(owner) return self.owner==owner end
+function methods:GetOwner() return self.owner end
 function methods:SetOwner(owner) self.owner=owner self.lines={} end
 function methods:IsShown() return self.visible end
 function methods:GetItem() return "Linen Cloth",self.link end
@@ -104,6 +108,8 @@ function GetBindingText(key) return key end
 GameTooltip=CreateFrame("GameTooltip")
 local tip=GameTooltip
 tip.lines={}
+ItemRefTooltip=CreateFrame("GameTooltip")
+ItemRefTooltip.lines={}
 assert(loadfile("WhatsThisFor/Tooltips.lua"))("WhatsThisFor",addon)
 function GetItemInfoInstant(id)
     if id==2589 then return id,nil,nil,nil,1400 end
@@ -180,6 +186,41 @@ assert(tip.lines[1]=="WhatsThisFor: 19 uses" and #tip.lines==2)
 tip:Show()
 keys.scripts.OnEvent(keys,"MODIFIER_STATE_CHANGED","LALT",1)
 assert(input.text=="2589" and rows[22].visible)
+
+local mainMenu = CreateFrame("Frame","MainMenuBar")
+local bag = CreateFrame("Button","ContainerFrame1Item1",mainMenu)
+local actionButton = CreateFrame("Button","ActionButton1")
+local cooldown = CreateFrame("Frame",nil,actionButton)
+local function legacyItem(itemTip)
+    itemTip.scripts.OnTooltipSetItem(itemTip)
+end
+local function leftAlt()
+    keys.scripts.OnEvent(keys,"MODIFIER_STATE_CHANGED","LALT",1)
+end
+local function checkHover(owner, onItem, shortcut, hint)
+    SlashCmdList.WHATSTHISFOR("2318")
+    scroll.parent:Hide()
+    tip.scripts.OnTooltipCleared(tip)
+    tip:SetOwner(owner)
+    tip:Show()
+    onItem(tip,{id=2589})
+    onItem(tip,{id=2589})
+    assert(tip.lines[1]=="WhatsThisFor: 19 uses")
+    assert(tip.lines[2]==hint and #tip.lines==(hint and 2 or 1), "Unexpected action bar shortcut hint")
+    shortcut()
+    if hint then
+        assert(scroll.parent.visible and input.text=="2589", "Item shortcut did not open")
+    else
+        assert(not scroll.parent.visible and input.text=="2318", "Action bar shortcut opened the window")
+    end
+end
+checkHover(actionButton,legacyItem,leftAlt,nil)
+GetMouseFocus=function() return cooldown end
+checkHover(bag,legacyItem,leftAlt,nil)
+GetMouseFocus=function() return bag end
+checkHover(bag,legacyItem,leftAlt,"Press Left Alt to view uses")
+GetMouseFocus=nil
+
 tip.scripts.OnTooltipCleared(tip)
 tip.lines={}
 local callback
@@ -204,6 +245,47 @@ keys.scripts.OnEvent(keys,"MODIFIER_STATE_CHANGED","LALT",1)
 assert(input.text=="2318")
 WhatsThisFor_LookupHoveredItem()
 assert(input.text=="2589")
+
+local customShortcut = WhatsThisFor_LookupHoveredItem
+local customHint = "Press CTRL-G to view uses"
+for _,name in ipairs({"ActionButton12","MultiBarBottomLeftButton3","MultiBar7Button8",
+    "PetActionButton1","StanceButton1","OverrideActionBarButton1","ExtraActionButton1",
+    "BonusActionButton1","MultiCastActionButton1","PossessButton1","MainActionBar",
+    "MultiBarRight","PetActionBar","MultiCastActionBarFrame","MainMenuBar"}) do
+    checkHover(CreateFrame("Frame",name),callback,customShortcut,nil)
+end
+local bar = CreateFrame("Frame","MultiBarBottomRight")
+local child = CreateFrame("Frame",nil,CreateFrame("Button",nil,bar))
+GetMouseFoci=function() return {child} end
+checkHover(bag,callback,customShortcut,nil)
+local secure = CreateFrame("Button")
+secure.attributes={type="action"}
+GetMouseFoci=function() return {secure} end
+checkHover(bag,callback,customShortcut,nil)
+secure.attributes.type="item"
+checkHover(bag,callback,customShortcut,customHint)
+GetMouseFoci=function() return {bag,child} end
+checkHover(bag,callback,customShortcut,customHint)
+GetMouseFoci=function() return {} end
+GetMouseFocus=function() return child end
+checkHover(bag,callback,customShortcut,nil)
+GetMouseFoci=nil
+GetMouseFocus=function() return bag end
+checkHover(bag,callback,customShortcut,customHint)
+-- The cursor may move after the tooltip was annotated.
+SlashCmdList.WHATSTHISFOR("2318")
+scroll.parent:Hide()
+tip:Show()
+GetMouseFocus=function() return child end
+customShortcut()
+assert(not scroll.parent.visible and input.text=="2318")
+GetMouseFocus=nil
+SlashCmdList.WHATSTHISFOR("2589")
+assert(scroll.parent.visible and input.text=="2589")
+callback(ItemRefTooltip,{id=2589})
+assert(#ItemRefTooltip.lines==1 and ItemRefTooltip.lines[1]=="WhatsThisFor: 19 uses")
+print("OK - action bars suppress both shortcuts and hints, bag and slash lookups still work")
+
 update(nil)
 assert(#tip.lines==1 and not addon.shortcut())
 keys.scripts.OnEvent(keys,"PLAYER_LOGIN")

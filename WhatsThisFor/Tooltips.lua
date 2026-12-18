@@ -222,8 +222,8 @@ local function updateHint()
     local label = WTF.shortcut()
     shortcutLine = label and ("Press " .. label .. " to view uses") or false
 end
-local function restricted(id)
-    return issecretvalue and issecretvalue(id)
+local function restricted(value)
+    return issecretvalue and issecretvalue(value)
 end
 local function clear(tip) marked[tip] = nil end
 local function getID(tip, data)
@@ -234,6 +234,54 @@ local function getID(tip, data)
         if not restricted(link) and link then id = WTF.parse(link) end
     end
     if type(id)=="number" and id>0 then return id end
+end
+
+-- Native action bars and button name prefixes (without slot numbers).
+local actionFrames = {
+    MainActionBar=true, ActionButton=true,
+    MultiBarBottomLeft=true, MultiBarBottomLeftButton=true,
+    MultiBarBottomRight=true, MultiBarBottomRightButton=true,
+    MultiBarLeft=true, MultiBarLeftButton=true,
+    MultiBarRight=true, MultiBarRightButton=true,
+    MultiBar5=true, MultiBar5Button=true,
+    MultiBar6=true, MultiBar6Button=true,
+    MultiBar7=true, MultiBar7Button=true,
+    PetActionBar=true, PetActionBarFrame=true, PetActionButton=true,
+    StanceBar=true, StanceBarFrame=true, StanceButton=true,
+    BonusActionBarFrame=true, BonusActionButton=true,
+    MultiCastActionBarFrame=true, MultiCastActionButton=true,
+    PossessBarFrame=true, PossessButton=true,
+    OverrideActionBar=true, OverrideActionBarButton=true,
+    ExtraActionBarFrame=true, ExtraActionButton=true,
+}
+
+-- A cooldown or another child can be under the cursor instead of the button.
+local function onActionBar(frame)
+    local target = frame
+    while frame do
+        local name = frame.GetName and frame:GetName()
+        -- Older clients may parent unrelated controls to MainMenuBar.
+        if not restricted(name) and name and (actionFrames[name]
+            or actionFrames[name:match("^(.*Button)%d+$")]
+            or (frame == target and name == "MainMenuBar")) then
+            return true
+        end
+        -- Custom bars can use anonymous secure action buttons.
+        if frame.GetAttribute then
+            local kind = frame:GetAttribute("type")
+            if not restricted(kind) and kind == "action" then return true end
+        end
+        frame = frame.GetParent and frame:GetParent()
+    end
+    return false
+end
+
+local function actionBarContext(tip)
+    local owner = tip.GetOwner and tip:GetOwner()
+    if onActionBar(owner) then return true end
+    local foci = GetMouseFoci and GetMouseFoci()
+    local focus = foci and foci[1] or GetMouseFocus and GetMouseFocus()
+    return focus ~= owner and onActionBar(focus)
 end
 
 local function annotate(tip, data)
@@ -247,11 +295,11 @@ local function annotate(tip, data)
         useLines[n] = "WhatsThisFor: " .. n .. (n == 1 and " use" or " uses")
     end
     tip:AddLine(useLines[n], 1,.82,0)
+    marked[tip] = id
     if tip == GameTooltip then
         if shortcutLine == nil then updateHint() end
-        if shortcutLine then tip:AddLine(shortcutLine, .78,.78,.78) end
+        if shortcutLine and not actionBarContext(tip) then tip:AddLine(shortcutLine, .78,.78,.78) end
     end
-    marked[tip] = id
 end
 
 -- Some tooltip contexts restrict access to item data. Skip those tooltips.
@@ -270,6 +318,7 @@ function WhatsThisFor_LookupHoveredItem()
     if GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus() then return end
     if GetCurrentKeyboardFocus and GetCurrentKeyboardFocus() then return end
     local ok, text = pcall(function()
+        if actionBarContext(GameTooltip) then return end
         local id = getID(GameTooltip)
         if id then return tostring(id) end
     end)

@@ -1,9 +1,17 @@
--- Offline Lua 5.1 benchmark. Stub only the tooltip API; no game rendering here.
+-- Offline Lua 5.1 benchmark with stubbed tooltip and mouse focus APIs.
 local addon, callback, clear = {}
 SlashCmdList = {}
+local bagFrame = {GetName=function() return "ContainerFrame1" end}
+local bagItem = {
+    GetName=function() return "ContainerFrame1Item1" end,
+    GetParent=function() return bagFrame end,
+    GetAttribute=function() end,
+}
+function GetMouseFoci() return {bagItem} end
 GameTooltip = {
     HookScript=function(_,_,fn) clear=fn end,
     AddLine=function() end,
+    GetOwner=function() return bagItem end,
 }
 Enum={TooltipDataType={Item=0}}
 TooltipDataProcessor={AddTooltipPostCall=function(_,fn) callback=fn end}

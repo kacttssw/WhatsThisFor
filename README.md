@@ -16,7 +16,7 @@ Linen Cloth should show **19 uses** in the bundled data, with 14 recipes and 5 q
 
 | Action | Result |
 | --- | --- |
-| Hover over an item and press Left Alt | Open its uses without clicking |
+| Hover over an item outside the action bars and press Left Alt | Open its uses without clicking |
 | Type `/wtf` | Open the window and drag in an item, paste a link or enter an ID |
 | Type `/wtf linen` | Search English item names, even for items outside your bags |
 | Hover over a result or the item icon | Inspect the native item tooltip when available |
@@ -29,6 +29,8 @@ Search ranks exact matches first, then names that start with your query, then ot
 ## Change the shortcut
 
 Open **Options → Keybindings → AddOns → WhatsThisFor** and set **Look up hovered item**. Clearing a custom binding disables the shortcut. Open `/wtf` to restore Left Alt. The preference follows your account or character binding set.
+
+Item tooltips on action bars still show the use count. The lookup shortcut and its tooltip hint are disabled in this context.
 
 ## What counts as a use?
 
