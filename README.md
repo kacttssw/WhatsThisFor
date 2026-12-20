@@ -30,7 +30,7 @@ Search ranks exact matches first, then names that start with your query, then ot
 
 Open **Options → Keybindings → AddOns → WhatsThisFor** and set **Look up hovered item**. Clearing a custom binding disables the shortcut. Open `/wtf` to restore Left Alt. The preference follows your account or character binding set.
 
-Item tooltips on action bars still show the use count. The lookup shortcut and its tooltip hint are disabled in this context.
+The shortcut and its tooltip hint are available only for items with at least one known use outside the action bars. Tooltips still show the count in all cases.
 
 ## What counts as a use?
 

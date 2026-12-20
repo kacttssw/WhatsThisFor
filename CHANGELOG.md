@@ -1,5 +1,9 @@
 # WhatsThisFor (WTF) changelog
 
+## Unreleased
+
+- Items with zero known uses no longer show the shortcut hint or open the lookup window when you press the shortcut.
+
 ## 0.8.1 — 2026-12-18
 
 - Added Kacttus Software to the WoW addon list and in-game credits.

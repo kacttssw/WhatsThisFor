@@ -296,7 +296,7 @@ local function annotate(tip, data)
     end
     tip:AddLine(useLines[n], 1,.82,0)
     marked[tip] = id
-    if tip == GameTooltip then
+    if tip == GameTooltip and n > 0 then
         if shortcutLine == nil then updateHint() end
         if shortcutLine and not actionBarContext(tip) then tip:AddLine(shortcutLine, .78,.78,.78) end
     end
@@ -320,7 +320,8 @@ function WhatsThisFor_LookupHoveredItem()
     local ok, text = pcall(function()
         if actionBarContext(GameTooltip) then return end
         local id = getID(GameTooltip)
-        if id then return tostring(id) end
+        local db = WTF.snapshot
+        if id and db and db.uses and WTF.useCount(db,id) > 0 then return tostring(id) end
     end)
     if ok and text then WTF.lookup(text) end
 end

@@ -227,8 +227,20 @@ local callback
 Enum={TooltipDataType={Item=0}}
 TooltipDataProcessor={AddTooltipPostCall=function(_,fn) callback=fn end}
 assert(loadfile("WhatsThisFor/Tooltips.lua"))("WhatsThisFor",addon)
-callback(tip,{id=99999999})
-assert(tip.lines[1]=="WhatsThisFor: 0 uses")
+local function checkZeroUses(shortcut)
+    SlashCmdList.WHATSTHISFOR("2318")
+    scroll.parent:Hide()
+    tip.scripts.OnTooltipCleared(tip)
+    tip:SetOwner(bag)
+    tip.link="item:99999999:0"
+    tip:Show()
+    callback(tip,{id=99999999})
+    assert(tip.lines[1]=="WhatsThisFor: 0 uses" and #tip.lines==1)
+    shortcut()
+    assert(not scroll.parent.visible and input.text=="2318")
+    tip.link="item:2589:0"
+end
+checkZeroUses(leftAlt)
 print("OK - row tooltips, item counts, both tooltip APIs, Left Alt")
 local function update(key)
     binding = key
@@ -247,6 +259,7 @@ WhatsThisFor_LookupHoveredItem()
 assert(input.text=="2589")
 
 local customShortcut = WhatsThisFor_LookupHoveredItem
+checkZeroUses(customShortcut)
 local customHint = "Press CTRL-G to view uses"
 for _,name in ipairs({"ActionButton12","MultiBarBottomLeftButton3","MultiBar7Button8",
     "PetActionButton1","StanceButton1","OverrideActionBarButton1","ExtraActionButton1",
