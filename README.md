@@ -6,9 +6,10 @@ WhatsThisFor is a free addon by Kacttus Software for World of Warcraft: Forever.
 
 ## Install
 
-1. Close WoW and extract the runtime ZIP into `_forever_/Interface/AddOns/`. If updating, replace the previous WhatsThisFor folder.
-2. Check that `Interface/AddOns/WhatsThisFor/WhatsThisFor.toc` exists. The source archive is for developers.
-3. Start the game, enable **WhatsThisFor (WTF)** in AddOns and type `/wtf 2589`.
+1. [Download WhatsThisFor for WoW Forever from CurseForge](https://www.curseforge.com/wow/addons/whatsthisfor).
+2. Close WoW and extract the downloaded ZIP into `_forever_/Interface/AddOns/`. If updating, replace the previous WhatsThisFor folder.
+3. Check that `Interface/AddOns/WhatsThisFor/WhatsThisFor.toc` exists. The source archive is for developers.
+4. Start the game, enable **WhatsThisFor (WTF)** in AddOns and type `/wtf 2589`.
 
 Linen Cloth should show **19 uses** in the bundled data, with 14 recipes and 5 quests. No separate ForeverDB installation or API key is required.
 
